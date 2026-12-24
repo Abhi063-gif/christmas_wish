@@ -1,6 +1,8 @@
 import { useState, type CSSProperties } from 'react'
 import { cleanName, DEFAULT_GREETING, DOORS, greetingUrl, NAME_MAX, WREATHS, type Greeting } from '../lib/greeting'
+import { showSignup } from '../lib/leads'
 import { Door } from './Door'
+import { Signup } from './Signup'
 import { Wreath } from './Wreath'
 
 const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
@@ -39,7 +41,8 @@ export function Maker({ onPreview }: { onPreview: (g: Greeting) => void }) {
   return (
     <section className="maker" id="send" aria-labelledby="send-title">
       <div className="maker-inner">
-        <form onSubmit={(e) => { e.preventDefault(); void copy() }}>
+        <div className="maker-side">
+        <form className="door-form" onSubmit={(e) => { e.preventDefault(); void copy() }}>
           <h2 id="send-title">Leave a wreath on someone's door.</h2>
           <p>Pick a door, add your names and send the link. They'll hear a knock, then find the street outside.</p>
 
@@ -87,6 +90,8 @@ export function Maker({ onPreview }: { onPreview: (g: Greeting) => void }) {
           </p>
           {status === 'manual' && <input className="manual" readOnly value={url} aria-label="Greeting link" onFocus={(e) => e.target.select()} />}
         </form>
+        {showSignup && <Signup />}
+        </div>
         <div className="maker-door" aria-hidden="true">
           <div className="architrave" />
           <div className="door-slot"><Door greeting={draft} /></div>

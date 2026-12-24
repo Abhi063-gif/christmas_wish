@@ -221,9 +221,10 @@ main { container-type: inline-size; }
 .maker { position: relative; background: repeating-linear-gradient(90deg, #ae1f4e 0 36px, #a31a48 36px 72px); overflow: hidden; }
 .maker::after { content: ''; position: absolute; inset: auto 0 0; height: 4.5rem; background: repeating-linear-gradient(90deg, #7d4634 0 118px, #6b3a2d 118px 121px, #875040 121px 260px, #6b3a2d 260px 263px); border-top: 12px solid #f0d9c6; }
 .maker-inner { position: relative; z-index: 1; max-width: 80rem; margin: 0 auto; padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) 0; display: grid; gap: 3.5rem; }
-.maker form { display: grid; gap: 1.5rem; align-content: start; padding-bottom: 1rem; min-width: 0; }
+.maker-side { display: grid; gap: 1.5rem; align-content: start; padding-bottom: 1rem; min-width: 0; }
+.door-form { display: grid; gap: 1.5rem; min-width: 0; }
 .maker h2 { font-size: clamp(2.3rem, 5.4vw, 4.4rem); max-width: 12ch; }
-.maker form > p { max-width: 34rem; font-size: 1.125rem; }
+.door-form > p { max-width: 34rem; font-size: 1.125rem; }
 .fields { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .fields label { display: grid; gap: 0.4rem; font-weight: 650; }
 .maker input:not([type='radio']) { width: 100%; min-height: 3.1rem; padding: 0.6rem 0.9rem; border: 0; border-radius: 0.5rem; background: var(--paper); color: var(--ink); font: 500 1.0625rem var(--body); }
@@ -240,13 +241,21 @@ legend { font-weight: 650; padding: 0; margin-bottom: 0.5rem; }
 .swatch input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 6px; }
 .status { min-height: 1.6em; }
 .maker .manual { margin-top: -1rem; }
+.signup { position: relative; display: grid; gap: 0.75rem; max-width: 40rem; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 0.75rem; background: var(--crimson-deep); }
+.signup h3 { margin: 0; font: 400 1.6rem/1.15 var(--display); }
+.signup-row { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; margin-top: 0.25rem; }
+.signup-row label { flex: 1 1 14rem; display: grid; gap: 0.4rem; font-weight: 650; }
+.signup-row .btn { flex: 0 0 auto; min-width: 8.5rem; }
+.signup input[aria-invalid='true'] { box-shadow: 0 0 0 3px var(--gold); }
+.signup #signup-status { font-weight: 650; }
+.maker .trap { position: absolute; left: -200vw; width: 1px; min-height: 0; }
 .maker-door { position: relative; justify-self: center; align-self: end; width: min(62vw, 17rem); aspect-ratio: 0.47; margin: 1rem 1.2rem 4.5rem; }
 .maker-door .door-slot { position: absolute; inset: 0; }
 .maker-door .door { transition: background-color 250ms ease; }
 @media (min-width: 900px) {
   .maker-inner { grid-template-columns: 1.25fr 1fr; }
   .maker-door { width: min(27vw, 21rem); }
-  .maker form { padding-bottom: 7rem; }
+  .maker-side { padding-bottom: 8rem; }
 }
 
 .footer { background: var(--ink); padding: 4rem var(--gutter) calc(3rem + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 1rem; text-align: center; }
